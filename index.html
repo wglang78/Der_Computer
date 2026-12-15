@@ -29,12 +29,17 @@ button{cursor:pointer}
 kbd{font:600 .85em "Source Sans 3",sans-serif;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 6px;background:var(--card);white-space:nowrap;color:var(--ink)}
 :focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 [hidden]{display:none!important}
-.app{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh;transition:grid-template-columns .25s}
-body.min .app{grid-template-columns:72px minmax(0,1fr)}
+.app{min-height:100vh}
+main{transition:margin-left .28s ease;min-width:0}
+body.qopen main{margin-left:var(--qw)}
+:root{--qw:310px}
+
 /* Quickguide */
-aside{background:var(--deep);color:#e9eaf6;position:sticky;top:0;height:100vh;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;z-index:20}
-.qhead{display:flex;align-items:center;gap:10px;padding:14px 14px 10px;border-bottom:1px solid #ffffff1f}
-.qhead b{font-family:Archivo;font-size:18px;flex:1;white-space:nowrap}
+aside{background:linear-gradient(180deg,#1b1f3b,#151831);color:#e9eaf6;position:fixed;left:0;top:0;bottom:0;width:var(--qw);overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;z-index:40;transform:translateX(-102%);transition:transform .28s ease;box-shadow:6px 0 30px #0000;border-right:1px solid #ffffff14}
+body.qopen aside{transform:none;box-shadow:6px 0 30px #0003}
+.qhead{display:flex;align-items:center;gap:12px;padding:16px 14px 14px 16px;border-bottom:1px solid #ffffff1a}
+.logo{width:40px;height:40px;flex:none;border-radius:11px;background:#f5a524;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:7px;box-shadow:0 4px 12px #f5a52455}.logo i{border-radius:2px;background:#1b1f3b}.logo i:nth-child(2),.logo i:nth-child(4),.logo i:nth-child(9){background:#fff}
+.qhead .ttl{flex:1;line-height:1.15}.qhead .ttl b{font:800 18px Archivo;display:block;white-space:nowrap}.qhead .ttl small{color:#a9add0;font-size:13px;letter-spacing:.04em;text-transform:uppercase;font-weight:700}
 .iconbtn{width:44px;height:44px;border-radius:10px;border:1px solid #ffffff33;background:transparent;color:inherit;display:grid;place-items:center;flex:none}
 .iconbtn:hover{background:#ffffff14}
 .user{display:flex;align-items:center;gap:10px;padding:12px 14px 4px}
@@ -66,10 +71,32 @@ nav.qg{padding:6px 8px 16px;flex:1}
 .memo summary{cursor:pointer;padding:10px 0;font-weight:600;min-height:44px;display:flex;align-items:center}
 .memo div{font-size:14px;color:#d3d5f2;padding-bottom:12px}.memo p{margin:0 0 .5em}
 .memo kbd{background:#ffffff14;color:#fff;border-color:#ffffff40}
-body.min .lbl,body.min .chev,body.min .sub,body.min .qhead b,body.min .qprog span,body.min .memo,body.min .user div,body.min .user button,body.min .savehint,body.min .cnt,body.min .sv span{display:none}
-body.min .saverow{grid-template-columns:1fr;padding:10px}
-body.min .qitem>a{justify-content:center}body.min .qhead{justify-content:center}body.min .qprog{padding:12px 10px}body.min .user{justify-content:center;padding:12px 0 4px}
-.topbar{display:none}
+
+
+
+.qhandle{position:fixed;left:0;top:50%;z-index:35;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 7px;background:#1b1f3b;color:#fff;border-radius:0 16px 16px 0;box-shadow:4px 6px 24px #0004;transition:transform .28s ease,opacity .2s}
+body.qopen .qhandle{transform:translate(-110%,-50%);opacity:0;pointer-events:none}
+.qhandle button{width:46px;min-height:46px;border-radius:12px;border:0;background:#ffffff12;color:#fff;display:grid;place-items:center;position:relative}
+.qhandle button:hover{background:#ffffff26}.qhandle button.big{background:var(--amb);color:#1b1f3b}
+.qhandle .vt{writing-mode:vertical-rl;transform:rotate(180deg);font:700 13px Archivo;letter-spacing:.12em;text-transform:uppercase;padding:6px 0;color:#c9ccf0}
+.qhandle .pending::after{content:"";position:absolute;top:2px;right:2px;width:11px;height:11px;border-radius:50%;background:#ff5d5d;border:2px solid #1b1f3b}
+.qback{display:none}
+.subnav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.subnav .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:8px max(4vw,16px);max-width:none;scrollbar-width:none}
+.subnav a{flex:none;text-decoration:none;font-weight:600;font-size:15px;padding:7px 14px;border-radius:999px;color:var(--mute);display:flex;align-items:center;gap:7px}
+.subnav a:hover{background:var(--soft);color:var(--ink)}
+.subnav a b{font:700 12px Archivo;min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;background:var(--soft);color:var(--mute);padding:0 6px}
+.subnav a.full b{background:var(--ok);color:#fff}
+.subnav .sp{flex:1}
+.subnav .sbtn{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;display:flex;gap:6px;align-items:center}
+.subnav .sbtn:hover{border-color:var(--amb)}
+.route{display:flex;gap:6px;align-items:center;margin:4px 0 20px;flex-wrap:wrap}
+.route a{width:34px;height:34px;border-radius:50%;border:2px solid #ffffff44;display:grid;place-items:center;font:700 14px Archivo;text-decoration:none;color:#cfd2f0}
+.route a.d{background:var(--amb);border-color:var(--amb);color:#1b1f3b}.route a.c{border-color:var(--vio);color:#fff;box-shadow:0 0 0 4px #7b83eb44;background:#7b83eb33}
+.route i{width:14px;height:2px;background:#ffffff33}
+.secn{font:800 13px Archivo;color:var(--vio-d);letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:6px}
+.monitor{justify-self:end;width:100%;max-width:340px;filter:drop-shadow(0 24px 40px #0007)}
+.monitor svg{display:block;width:100%;height:auto}
 /* Bänder */
 .band{padding:clamp(28px,4vw,56px) max(4vw,16px)}
 .wrap{max-width:1120px;margin:0 auto}
@@ -82,7 +109,7 @@ body.min .qitem>a{justify-content:center}body.min .qhead{justify-content:center}
 .cta.ghost{background:transparent;border:2px solid currentColor;color:inherit}
 .cta:disabled{opacity:.45;cursor:not-allowed}
 .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
-.headgrid{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:28px;align-items:center}
+.headgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:28px;align-items:center}
 .bigicon{width:180px;height:180px;border-radius:36px;background:linear-gradient(145deg,var(--deep2),#343a6e);display:grid;place-items:center;justify-self:end;box-shadow:0 20px 40px #0005;border:1px solid #ffffff1f}
 .bigicon svg{width:96px;height:96px;stroke:var(--amb);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 /* Figuren */
@@ -342,36 +369,32 @@ input.t{width:100%;max-width:420px}
 .toast.show{transform:none}.toast:not(.show){visibility:hidden;transition:transform .3s,visibility 0s .3s}
 .toast button{margin-top:8px;background:none;border:1px solid #ffffff55;color:#fff;border-radius:8px;padding:4px 10px;font-size:14px}
 @media(max-width:980px){.know,.intro,.prax,.desk{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:860px){
- .app,body.min .app{grid-template-columns:minmax(0,1fr)}
- aside{position:fixed;left:0;top:0;bottom:0;width:min(310px,88vw);transform:translateX(-105%);transition:transform .25s;box-shadow:0 0 40px #0006}
- body.nav aside{transform:none}
- body.min .lbl,body.min .chev,body.min .qhead b,body.min .qprog span,body.min .memo,body.min .user div,body.min .user button,body.min .savehint,body.min .cnt,body.min .sv span{display:revert}
- body.min .open>.sub{display:block}body.min .qitem>a{justify-content:flex-start}body.min .saverow{grid-template-columns:1fr 1fr}
- .topbar{display:flex;position:sticky;top:0;z-index:15;background:var(--deep);color:#fff;align-items:center;gap:10px;padding:8px 12px}
- .topbar b{font-family:Archivo;flex:1}
- #minbtn{display:none}
- .headgrid{grid-template-columns:minmax(0,1fr)}.bigicon{display:none}
+@media(max-width:900px){
+ body.qopen main{margin-left:0}
+ body.qopen .qback{display:block;position:fixed;inset:0;background:#0b0d1d99;z-index:38}
+ .headgrid{grid-template-columns:minmax(0,1fr)}.monitor{display:none}
  .wbody{grid-template-columns:minmax(0,1fr)}.wnav{display:none}
  .teams{grid-template-columns:56px 150px minmax(0,1fr)}
+ main{padding-left:52px}
 }
+@media(max-width:600px){main{padding-left:0}.qhandle{top:auto;bottom:16px;transform:none;flex-direction:row;border-radius:0 16px 16px 0}.qhandle .vt{display:none}body.qopen .qhandle{transform:translateX(-110%)}}
 @media(max-width:600px){body{font-size:16px}.mrow,.qgrid label{grid-template-columns:minmax(0,1fr)}.teams{grid-template-columns:52px minmax(0,1fr)}.tside{display:none}.trow{grid-template-columns:minmax(0,1fr) 90px}.trow>:last-child{display:none}.mbox .row2{grid-template-columns:1fr}.wsearch{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media print{aside,.topbar,main>*:not(.printme),.toast{display:none!important}.app{display:block}.printme{display:block!important;padding:0}.urkunde{border-color:#c58400}}
+@media print{aside,.qhandle,.subnav,main>*:not(.printme),.toast{display:none!important}main{margin:0!important;padding:0!important}.printme{display:block!important;padding:0}.urkunde{border-color:#c58400}}
 </style>
 </head>
 <body>
-<div class="topbar"><button class="iconbtn" id="openbtn" aria-label="Quickguide öffnen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><b>Agentur Pixelhafen</b><button class="iconbtn" id="tsave" aria-label="Spielstand speichern"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></svg></button></div>
+<div class="qhandle" id="qhandle"><button id="qopen" title="Quickmenü einblenden" aria-label="Quickmenü einblenden"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><span class="vt">Quickmenü</span><button class="big" id="hsave" title="Spielstand speichern" aria-label="Spielstand speichern"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></svg></button><button id="hload" title="Spielstand laden" aria-label="Spielstand laden"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6M9 13l3-3 3 3"/></svg></button></div>
+<div class="qback" id="qback"></div>
 <div class="app">
-<aside id="qg" aria-label="Quickguide">
- <div class="qhead"><b>Quickguide</b>
-  <button class="iconbtn" id="minbtn" aria-label="Quickguide ein- oder ausklappen" title="Ein-/ausklappen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
-  <button class="iconbtn" id="closebtn" aria-label="Quickguide schließen" style="display:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<aside id="qg" aria-label="Quickmenü">
+ <div class="qhead"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="ttl"><small>Quickmenü</small><b>Agentur Pixelhafen</b></span>
+  <button class="iconbtn" id="qclose" aria-label="Quickmenü ausblenden" title="Quickmenü ausblenden"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6"/></svg></button>
  </div>
  <div class="user"><span class="uav" id="uav"></span><div><b id="uname">–</b><small id="uklasse"></small></div><button id="switchbtn">Wechseln</button></div>
  <div class="saverow">
   <button class="sv save" id="savebtn" title="Spielstand als Datei speichern"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></svg><span>Speichern</span></button>
-  <button class="sv" id="loadbtn" title="Gespeicherten Spielstand einlesen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6M9 13l3-3 3 3"/></svg><span>Einlesen</span></button>
+  <button class="sv" id="loadbtn" title="Gespeicherten Spielstand laden"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6M9 13l3-3 3 3"/></svg><span>Laden</span></button>
  </div>
  <p class="savehint" id="savehint">Noch nicht gespeichert.</p>
  <div class="qprog"><span>Räume geschafft: <b id="pcount">0</b> von <span id="ptotal">7</span></span><div class="qbar"><i id="pbar" style="width:0"></i></div></div>
@@ -404,7 +427,7 @@ let S=blank(),dirty=false;
 const clean=s=>String(s).trim().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/Ä/g,'Ae').replace(/Ö/g,'Oe').replace(/Ü/g,'Ue').replace(/ß/g,'ss').replace(/\s+/g,'-').replace(/[^A-Za-z0-9-]/g,'');
 const base=()=>(clean(S.nachname)||'Muster')+'_'+(clean(S.vorname)||'Max');
 function persist(){ls.set('px-state',S);dirty=true;updSave()}
-function updSave(){$('#savebtn').classList.toggle('pending',dirty);$('#savehint').textContent=dirty?'Ungespeicherte Fortschritte – bitte speichern!':(S.saved?'Zuletzt gespeichert: '+new Date(S.saved).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}):'Noch nicht gespeichert.')}
+function updSave(){$('#savebtn').classList.toggle('pending',dirty);$('#hsave').classList.toggle('pending',dirty);$('#savehint').textContent=dirty?'Ungespeicherte Fortschritte – bitte speichern!':(S.saved?'Zuletzt gespeichert: '+new Date(S.saved).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}):'Noch nicht gespeichert.')}
 
 /* ===== Figuren ===== */
 const SVG={
@@ -418,7 +441,14 @@ const say=(k,t,nm,c='')=>`<div class="say ${c}">${av(k)}<div class="bub"><span c
 
 /* ===== Symbole ===== */
 const ICON={mouse:'<rect x="6" y="2" width="12" height="20" rx="6"/><path d="M12 6v4"/>',folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/>',folderplus:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10.5v6M9 13.5h6"/>',sort:'<path d="M4 6h10M4 12h7M4 18h4M17 4v16M14 17l3 3 3-3"/>',save:'<path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/>',team:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 5 2 5 4.5"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.5"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'};
-const big=k=>`<div class="bigicon" aria-hidden="true"><svg viewBox="0 0 24 24">${ICON[k]}</svg></div>`;
+const mFold=(x,y,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(.62)"><path d="M2 6a3 3 0 0 1 3-3h13l4 5h21a3 3 0 0 1 3 3v24a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#d99a0b"/><path d="M2 13h44v22a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#f6c343"/></g>`;
+const mDoc=(x,y,c,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(.55)"><path d="M5 2h21l10 10v32a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff"/><path d="M26 2v10h10" fill="#dfe3ee"/><rect x="8" y="26" width="24" height="10" rx="2" fill="${c}"/></g>`;
+function monitor(inner){return `<div class="monitor" aria-hidden="true"><svg viewBox="0 0 340 292"><defs><linearGradient id="wp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a5d8f"/><stop offset="1" stop-color="#6a4598"/></linearGradient></defs>
+<path d="M140 232h60l10 40h-80z" fill="#3a4070"/><rect x="100" y="268" width="140" height="14" rx="7" fill="#4a5190"/>
+<rect x="4" y="4" width="332" height="232" rx="18" fill="#0f1228" stroke="#4a5190" stroke-width="2"/><rect x="18" y="18" width="304" height="190" rx="6" fill="url(#wp)"/>
+<circle cx="170" cy="222" r="4" fill="#f5a524"/><g>${inner}</g><rect x="18" y="194" width="304" height="14" fill="#0f1228" opacity=".55"/><rect x="152" y="197" width="36" height="8" rx="3" fill="#ffffff40"/></svg></div>`}
+const HERO_SCREEN=[mFold(30,30,-6),mDoc(70,28,'#2b579a',8),mFold(102,40,4),mDoc(150,26,'#d93025',-5),mDoc(184,52,'#217346',12),mFold(226,30,-3),mDoc(268,34,'#c43e1c',-8),mDoc(36,82,'#8e44ad',5),mFold(80,92,10),mDoc(124,84,'#6b7280',-12),mFold(160,100,-8),mDoc(206,96,'#2b579a',6),mDoc(250,90,'#d93025',-4),mFold(40,140,6),mDoc(96,136,'#217346',-7),mDoc(138,146,'#8e44ad',9),mFold(186,142,3),mDoc(232,140,'#6b7280',-10)].join('')+`<g transform="translate(250 128) rotate(7)"><rect width="62" height="54" fill="#ffe066"/><rect width="62" height="10" fill="#f5c400"/><text x="31" y="30" font-size="9.5" font-family="Arial" font-weight="700" text-anchor="middle" fill="#5a4600">Passwort:</text><text x="31" y="44" font-size="8.5" font-family="Arial" text-anchor="middle" fill="#5a4600">Pixelhafen123</text></g>`;
+const big=(k,lab)=>monitor(`<rect x="110" y="44" width="120" height="104" rx="22" fill="#1b1f3bcc" stroke="#ffffff30"/><g transform="translate(134 60) scale(3)" fill="none" stroke="#f5a524" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</g><text x="170" y="176" text-anchor="middle" font-family="Archivo,Arial" font-weight="800" font-size="15" fill="#fff">${lab||''}</text>`);
 const FT={docx:['#2b579a','W'],xlsx:['#217346','X'],pptx:['#c43e1c','P'],pdf:['#d93025','PDF'],jpg:['#8e44ad','JPG'],png:['#8e44ad','PNG'],mp4:['#16a085','MP4'],txt:['#6b7280','TXT'],zip:['#a07800','ZIP'],exe:['#334155','EXE'],json:['#475569','{ }'],tmp:['#94a3b8','TMP']};
 function folderIco(s=40,opt={}){return `<span class="ic"><svg width="${s}" height="${s*.85}" viewBox="0 0 48 40"><path d="M2 6a3 3 0 0 1 3-3h13l4 5h21a3 3 0 0 1 3 3v24a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#d99a0b"/><path d="M2 13h44v22a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#f6c343"/>${opt.link?'<rect x="3" y="24" width="13" height="13" rx="2" fill="#fff" stroke="#888"/><path d="M6.5 33.5l6-6M8.5 27.5h4v4" stroke="#1f5fbf" stroke-width="1.8" fill="none"/>':''}${opt.team?'<circle cx="38" cy="31" r="7" fill="#5b5fc7"/><text x="38" y="34.5" font-size="9" font-weight="700" text-anchor="middle" fill="#fff" font-family="Arial">T</text>':''}${opt.cloud?'<path d="M31 35h10a4 4 0 0 0 0-8 6 6 0 0 0-11-1 4.5 4.5 0 0 0 1 9z" fill="#0f6cbd"/>':''}</svg></span>`}
 function fileIco(name,s=40){const ext=(name.split('.').pop()||'').toLowerCase();const [c,l]=FT[ext]||['#64748b','?'];const w=Math.max(18,l.length*9+6);return `<span class="ic"><svg width="${s*.83}" height="${s}" viewBox="0 0 40 48"><path d="M5 2h21l10 10v32a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#b9bfd0"/><path d="M26 2v10h10" fill="#e6e9f0" stroke="#b9bfd0"/><rect x="${20-w/2}" y="24" width="${w}" height="13" rx="2" fill="${c}"/><text x="20" y="34" font-size="9" font-weight="700" text-anchor="middle" fill="#fff" font-family="Arial">${l}</text></svg></span>`}
@@ -828,12 +858,11 @@ function renderNav(){
  `<div class="qitem ${S.quiz>=NEED?'done':''} ${curView==='finale'?'cur':''}"><a href="#finale" title="Konferenzraum"><span class="num">${S.quiz>=NEED?'✓':'K'}</span><span class="lbl">Konferenzraum<small>Abschlussprüfung &amp; Abgabe</small></span></a></div>`;
  $('#pcount').textContent=S.done.length;$('#pbar').style.width=(S.done.length/ST.length*100)+'%';$('#ptotal').textContent=ST.length;
  $('#uname').textContent=S.vorname?S.vorname+' '+S.nachname:'–';$('#uklasse').textContent=S.klasse?'Klasse '+S.klasse:'';$('#uav').innerHTML=av('du');updSave()}
-$('#nav').addEventListener('click',e=>{const b=e.target.closest('.chev');if(b){const id=+b.dataset.t;openNav.has(id)?openNav.delete(id):openNav.add(id);renderNav();return}if(e.target.closest('a'))document.body.classList.remove('nav')});
-function setMin(m){document.body.classList.toggle('min',m);ls.set('px-min',m)}
-setMin(!!ls.get('px-min'));
-$('#minbtn').onclick=()=>setMin(!document.body.classList.contains('min'));
-$('#openbtn').onclick=()=>{document.body.classList.add('nav');$('#closebtn').style.display='grid'};
-$('#closebtn').onclick=()=>document.body.classList.remove('nav');
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('.chev');if(b){const id=+b.dataset.t;openNav.has(id)?openNav.delete(id):openNav.add(id);renderNav();return}if(e.target.closest('a')&&narrow())setOpen(false)});
+const narrow=()=>innerWidth<=900;
+function setOpen(o){document.body.classList.toggle('qopen',o);if(!narrow())ls.set('px-open',o)}
+setOpen(narrow()?false:ls.get('px-open')!==false);
+$('#qclose').onclick=()=>setOpen(false);$('#qopen').onclick=()=>setOpen(true);$('#qback').onclick=()=>setOpen(false);
 
 /* ===== Ansichten ===== */
 const RM=[[1,40,360,250,200],[2,40,40,250,290],[3,320,40,250,200],[4,320,270,380,290],[5,600,40,160,200],[6,790,40,190,290],[7,730,360,250,90]];
@@ -845,7 +874,7 @@ function mapHTML(){const nx=nextOpen();const room=(id,x,y,w,h,t,pl,href,d)=>`<a 
 function startView(){const nx=nextOpen();
  return `<section class="band hero"><div class="wrap"><div class="headgrid"><div><p class="crumb">IT · Grundlagen am Computer</p><h1>Agentur <span>Pixelhafen</span></h1>
  ${say('mara',`Hallo ${esc(S.vorname)}! Du bist unsere neue Praktikantin oder unser neuer Praktikant. Morgen früh präsentieren wir einem großen Kunden – aber unser Rechner ist ein Chaos. Räume Raum für Raum auf, dann treffen wir uns im Konferenzraum.`)}
- <div class="btnrow"><a class="cta" href="${nx?'#s'+nx:'#finale'}">${!nx?'Zum Konferenzraum':S.done.length||Object.keys(S.ok).length?'Weiterarbeiten':'Praktikum starten'}</a></div></div>${big('folder')}</div>${mapHTML()}</div></section>
+ <div class="btnrow"><a class="cta" href="${nx?'#s'+nx:'#finale'}">${!nx?'Zum Konferenzraum':S.done.length||Object.keys(S.ok).length?'Weiterarbeiten':'Praktikum starten'}</a></div></div>${monitor(HERO_SCREEN)}</div>${mapHTML()}</div></section>
  <section class="band"><div class="wrap intro"><div><h2>So funktioniert dein Praktikum</h2>
  ${say('mara','Jeder Raum ist ein Kapitel. Hast du alles erledigt, schließt du den Raum ab und bekommst einen Haken auf dem Lageplan.')}
  ${say('bit','Jedes Kapitel hat fünf Teile: <b>Auftrag</b> – was los ist. <b>Wissen</b> – die Regeln. <b>Training</b> – Übungen am nachgebauten Explorer, mit Maus und Tastatur. <b>Übungen</b> – sofort überprüft. <b>Praxis am PC</b> – das Gleiche noch einmal am echten Rechner und in Teams.')}
@@ -859,21 +888,22 @@ function exHTML(e,i,sid){const key='e'+sid+'-'+i,id='x'+key,L={mc:'Auswählen',o
  else if(e.t==='order'){body=`<ol class="ord">${shuf(e.items.length,sid*10+i).map(k=>`<li data-k="${k}"><span>${e.items[k]}</span><button class="mv" data-d="-1" aria-label="nach oben">↑</button><button class="mv" data-d="1" aria-label="nach unten">↓</button></li>`).join('')}</ol>`;sol=`<ol>${e.items.map(x=>`<li>${x}</li>`).join('')}</ol>`}
  else{body=`<input class="t" autocomplete="off" spellcheck="false" placeholder="${e.ph||''}" aria-label="Antwort">`;sol=`<p><code>${e.ans[0]}</code></p>`}
  return `<div class="task ex ${S.ok[key]?'solved':''}" data-s="${sid}" data-i="${i}"><h3>Übung ${sid}.${i+1} <span class="tag">${L}</span></h3><p>${e.q}</p>${body}<div class="btns" style="margin-top:12px"><button class="b on ck">Prüfen</button><button class="b sb" aria-expanded="false">Lösung anzeigen</button></div><p class="msg"></p><div class="sol">${sol}</div></div>`}
+function routeStrip(cur){return `<div class="route" aria-label="Route">${ST.map((x,i)=>`${i?'<i></i>':''}<a href="#s${x.id}" class="${isDone(x.id)?'d':''} ${cur===x.id?'c':''}" title="${x.title}">${isDone(x.id)?'✓':x.id}</a>`).join('')}<i></i><a href="#finale" title="Konferenzraum" class="${S.quiz>=NEED?'d':''} ${cur==='K'?'c':''}">K</a></div>`}
 function stationView(s){const nx=ST[s.id]||null,p=prog(s.id);
- return `<section class="band shead" id="s${s.id}-story"><div class="wrap headgrid"><div><p class="crumb">Raum ${s.id} von ${ST.length} · ${s.place}</p><h1>${s.title}</h1>${s.story.map(([k,t])=>say(k,t)).join('')}</div>${big(s.icon)}</div></section>
- <section class="band" id="s${s.id}-wissen"><div class="wrap"><h2>Wissen</h2><div class="know">${s.wissen}</div></div></section>
- <section class="band tint" id="s${s.id}-training"><div class="wrap"><div class="secthead"><h2>Training</h2><span class="tag">Maus und Tastatur</span></div>${say('bit','Hier ist alles nachgebaut wie am echten Computer. Probier dich aus – kaputtmachen kannst du nichts. Mit „Neu starten“ beginnst du eine Aufgabe von vorn.')}<div class="sims">${SIMS[s.id].map(m=>{const k='m'+s.id+'-'+m.k;return `<div class="sim ${S.ok[k]?'solved':''}" data-key="${k}" data-m="${m.k}"><div class="simh"><h3>${m.t}</h3><span class="state">${S.ok[k]?'geschafft':'offen'}</span><button class="b small rst">Neu starten</button></div>${say('bit',m.i)}<div class="simbody"></div></div>`}).join('')}</div></div></section>
- <section class="band" id="s${s.id}-uebungen"><div class="wrap"><h2>Übungen</h2>${say('bit','Ich prüfe deine Antworten sofort. Erst wenn du wirklich nicht weiterkommst: Lösung anzeigen.')}<div class="tasks">${EX[s.id].map((e,i)=>exHTML(e,i,s.id)).join('')}</div></div></section>
- <section class="band tint" id="s${s.id}-praxis"><div class="wrap"><div class="secthead"><h2>Praxis am PC</h2><span class="tag">am echten Rechner</span></div><div class="prax"><div>${say('mara','Jetzt das Ganze in echt – an deinem Schulrechner und in Teams. Hake jeden Schritt ab, sobald du ihn wirklich erledigt hast.','Auftrag von Mara')}${s.id>=5?say('bit',`Dein Team heißt <b>${CFG.team}</b>, der Kanal <b>${CFG.kanal}</b>. Sieht es bei dir anders aus? Frag ${CFG.lehrer}.`):''}</div>
+ return `<section class="band shead" id="s${s.id}-story"><div class="wrap headgrid"><div>${routeStrip(s.id)}<p class="crumb">Raum ${s.id} von ${ST.length} · ${s.place}</p><h1>${s.title}</h1>${s.story.map(([k,t])=>say(k,t)).join('')}</div>${big(s.icon,'Raum '+s.id+' · '+s.place)}</div></section><nav class="subnav" aria-label="Abschnitte"><div class="wrap" id="subnav"></div></nav>
+ <section class="band" id="s${s.id}-wissen"><div class="wrap"><span class="secn">Teil 1</span><h2>Wissen</h2><div class="know">${s.wissen}</div></div></section>
+ <section class="band tint" id="s${s.id}-training"><div class="wrap"><span class="secn">Teil 2</span><div class="secthead"><h2>Training</h2><span class="tag">Maus und Tastatur</span></div>${say('bit','Hier ist alles nachgebaut wie am echten Computer. Probier dich aus – kaputtmachen kannst du nichts. Mit „Neu starten“ beginnst du eine Aufgabe von vorn.')}<div class="sims">${SIMS[s.id].map(m=>{const k='m'+s.id+'-'+m.k;return `<div class="sim ${S.ok[k]?'solved':''}" data-key="${k}" data-m="${m.k}"><div class="simh"><h3>${m.t}</h3><span class="state">${S.ok[k]?'geschafft':'offen'}</span><button class="b small rst">Neu starten</button></div>${say('bit',m.i)}<div class="simbody"></div></div>`}).join('')}</div></div></section>
+ <section class="band" id="s${s.id}-uebungen"><div class="wrap"><span class="secn">Teil 3</span><h2>Übungen</h2>${say('bit','Ich prüfe deine Antworten sofort. Erst wenn du wirklich nicht weiterkommst: Lösung anzeigen.')}<div class="tasks">${EX[s.id].map((e,i)=>exHTML(e,i,s.id)).join('')}</div></div></section>
+ <section class="band tint" id="s${s.id}-praxis"><div class="wrap"><span class="secn">Teil 4</span><div class="secthead"><h2>Praxis am PC</h2><span class="tag">am echten Rechner</span></div><div class="prax"><div>${say('mara','Jetzt das Ganze in echt – an deinem Schulrechner und in Teams. Hake jeden Schritt ab, sobald du ihn wirklich erledigt hast.','Auftrag von Mara')}${s.id>=5?say('bit',`Dein Team heißt <b>${CFG.team}</b>, der Kanal <b>${CFG.kanal}</b>. Sieht es bei dir anders aus? Frag ${CFG.lehrer}.`):''}</div>
  <div class="say">${av('du')}<div class="bub"><span class="nm">Meine Checkliste</span>${PR[s.id].map((t,i)=>{const on=!!(S.chk[s.id]||[])[i];return `<label class="cl ${on?'on':''}"><input type="checkbox" data-c="${s.id}" data-i="${i}" ${on?'checked':''}><span>${t}</span></label>`}).join('')}</div></div></div></div></section>
  <section class="band finish"><div class="wrap"><div><h2 style="margin:0">${isDone(s.id)?'Raum abgeschlossen ✓':'Raum abschließen'}</h2><div class="fstat" id="fstat"></div></div><div class="btnrow" style="margin:0"><button class="cta" id="donebtn">${isDone(s.id)?'Abgeschlossen':'Raum abschließen'}</button><a class="cta ghost" href="${nx?'#s'+nx.id:'#finale'}">${nx?'Weiter: '+nx.place:'Zum Konferenzraum'}</a></div></div></section>`}
-function finishStat(sid){const p=prog(sid),f=$('#fstat'),b=$('#donebtn');if(!f)return;
+function finishStat(sid){const p=prog(sid),f=$('#fstat'),b=$('#donebtn');if(!f)return;const sn=$('#subnav');if(sn)sn.innerHTML=[['story','Auftrag',''],['wissen','Wissen',''],['training','Training',p.sm+'/'+p.smN,p.sm===p.smN],['uebungen','Übungen',p.ex+'/'+p.exN,p.ex===p.exN],['praxis','Praxis am PC',p.pr+'/'+p.prN,p.pr===p.prN]].map(([k,l,c,full])=>`<a href="#s${sid}-${k}" class="${full?'full':''}">${l}${c?`<b>${c}</b>`:''}</a>`).join('')+`<span class="sp"></span><button class="sbtn" data-act="save">💾 Speichern</button>`;
  f.innerHTML=[['Training',p.sm,p.smN],['Übungen',p.ex,p.exN],['Praxis',p.pr,p.prN]].map(([l,a,n])=>`<span class="${a===n?'ok':''}">${l}: ${a} / ${n}</span>`).join('');
  b.disabled=isDone(sid)||p.have<p.need;b.textContent=isDone(sid)?'Abgeschlossen':'Raum abschließen'}
 function finaleView(){const all=S.done.length===ST.length,pass=S.quiz>=NEED;
- return `<section class="band shead"><div class="wrap headgrid"><div><p class="crumb">Konferenzraum · Der Kunde kommt</p><h1>Die große Präsentation</h1>
+ return `<section class="band shead"><div class="wrap headgrid"><div>${routeStrip('K')}<p class="crumb">Konferenzraum · Der Kunde kommt</p><h1>Die große Präsentation</h1>
  ${say('mara',all?`Alle Räume sind aufgeräumt, ${esc(S.vorname)}! Bevor der Kunde kommt, prüft Bit noch einmal, ob alles sitzt.`:`Es fehlen noch Räume (${S.done.length} von ${ST.length} geschafft). Du kannst die Prüfung schon üben – deinen Führerschein bekommst du aber erst, wenn alle Räume erledigt sind.`)}
- ${say('bit',`Für den Computer-Führerschein brauchst du mindestens ${NEED} von ${QUIZ.length} richtigen Antworten.`)}</div>${big('flag')}</div></section>
+ ${say('bit',`Für den Computer-Führerschein brauchst du mindestens ${NEED} von ${QUIZ.length} richtigen Antworten.`)}</div>${big('flag','Konferenzraum')}</div></section>
  <section class="band"><div class="wrap"><h2>Abschlussprüfung</h2><form class="quiz" id="quiz">${QUIZ.map(([q,o],i)=>`<fieldset><legend>${i+1}. ${q}</legend>${o.map((t,j)=>`<label><input type="radio" name="q${i}" value="${j}">${t}</label>`).join('')}<p class="fb" id="fb${i}"></p></fieldset>`).join('')}
  <div class="btnrow"><button class="cta" type="submit">Antworten prüfen</button><button class="cta ghost" type="reset" style="color:var(--ink)">Zurücksetzen</button></div><div id="qres">${S.quiz?`<p class="result">Bisher bestes Ergebnis: ${S.quiz} von ${QUIZ.length}</p>`:''}</div></form></div></section>
  <section class="band tint" id="abgabe"><div class="wrap"><div class="secthead"><h2>Abgabe: dein Spielstand</h2><span class="tag">Abgabe in Teams</span></div><div class="prax"><div>
@@ -905,7 +935,8 @@ $('#main').addEventListener('click',e=>{const t=e.target;
  const mv=t.closest('.mv');if(mv){const li=mv.closest('li'),d=+mv.dataset.d;if(d<0&&li.previousElementSibling)li.parentNode.insertBefore(li,li.previousElementSibling);else if(d>0&&li.nextElementSibling)li.parentNode.insertBefore(li.nextElementSibling,li);li.parentNode.querySelectorAll('li').forEach(x=>x.classList.remove('okc','badc'));mv.focus();return}
  const rs=t.closest('.rst');if(rs){closeMenus();mountSim(rs.closest('.sim'));return}
  if(t.id==='donebtn'&&typeof curView==='number'){const p=prog(curView);if(p.have<p.need||isDone(curView))return;S.done.push(curView);persist();finishStat(curView);renderNav();t.closest('.finish').querySelector('h2').textContent='Raum abgeschlossen ✓';toast(`<b>Raum ${curView} geschafft!</b> Denk daran, links auf <b>Speichern</b> zu klicken.`)}
- if(t.id==='printbtn')window.print()});
+ if(t.id==='printbtn')window.print();
+ if(t.closest('[data-act=save]'))saveFile()});
 $('#main').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.task input.t')){checkEx(e.target.closest('.task'))}});
 $('#main').addEventListener('change',e=>{const c=e.target;if(c.matches('input[data-c]')){const k=c.dataset.c;S.chk[k]=S.chk[k]||[];S.chk[k][+c.dataset.i]=c.checked;c.closest('.cl').classList.toggle('on',c.checked);persist();renderNav();if(typeof curView==='number')finishStat(curView)}
  if(c.matches('select.g')){c.classList.remove('okc','badc')}});
@@ -943,7 +974,7 @@ $('#mbox').addEventListener('click',e=>{const id=e.target.id;
  if(id==='codego'){const err=loadData($('#codein').value.trim());if(err)$('#lerr').textContent=err}
  if(id==='contbtn'){S=Object.assign(blank(),ls.get('px-state'));closeModal();curView=null;$('#main').innerHTML='';route();renderNav()}});
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&$('#mbox').dataset.closable)closeModal()});
-$('#savebtn').onclick=saveFile;$('#tsave').onclick=saveFile;$('#loadbtn').onclick=loadView;
+$('#savebtn').onclick=saveFile;$('#hsave').onclick=saveFile;$('#hload').onclick=()=>loadView();$('#loadbtn').onclick=loadView;
 $('#switchbtn').onclick=()=>{if(dirty&&!window.confirm('Du hast ungespeicherte Fortschritte. Trotzdem wechseln?'))return;loginView()};
 $('#toast').addEventListener('click',e=>{if(e.target.id==='showcode'){$('#toast').classList.remove('show');showCode()}});
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
