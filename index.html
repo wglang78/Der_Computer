@@ -214,6 +214,46 @@ body.qopen .qhandle{transform:translate(-110%,-50%);opacity:0;pointer-events:non
 .brand b{font:800 clamp(24px,2.6vw,34px) Archivo}.brand b span{color:#ffb020}
 @media(max-width:980px){.howgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.hb,.hcard{grid-template-columns:minmax(0,1fr)}.hav{margin:0 auto}.hbub::before,.hbub::after{display:none}}
+/* ===== Begrüßung (Startseite mit Name) ===== */
+.gate{position:fixed;inset:0;z-index:95;overflow-y:auto;display:grid;place-items:center;padding:24px 16px;color:#eef0fb;
+ background:radial-gradient(ellipse 30% 22% at 80% 30%,#ffcf7a2e,transparent 70%),radial-gradient(ellipse 60% 50% at 15% 10%,#3b5bb555,transparent 70%),repeating-linear-gradient(90deg,#ffffff00 0 118px,#ffffff0d 118px 122px),linear-gradient(180deg,#14204a,#1d2f6b 45%,#121a40)}
+.gbox{width:min(880px,100%)}
+.gtitle{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.gtitle h1{margin:0;font-size:clamp(36px,6vw,64px);text-shadow:0 4px 18px #0008}
+.gtitle h1 span{background:linear-gradient(180deg,#ffd255,#ff9d0a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.gtitle small{display:block;font:600 clamp(15px,1.8vw,19px) Archivo;color:#bcd0ff;margin-bottom:4px}
+.gcard{background:#fff;color:#14204a;border-radius:26px;padding:clamp(18px,3vw,30px);box-shadow:0 0 0 3px #8aa2ff,0 0 40px #6d8bff55,0 24px 60px #000a;margin-top:18px}
+.gcard h2{font-size:clamp(22px,2.6vw,30px);margin:0 0 14px;color:#14204a}
+.gfields{display:grid;grid-template-columns:1fr 1fr 120px;gap:12px}
+.gfields label,.gchoice>span{display:grid;gap:4px;font-weight:700;font-size:15px;color:#3c4b80}
+.gfields input{min-height:52px;border-radius:12px;border:2px solid #c8d2f0;background:#f6f8ff;color:#14204a;padding:6px 14px;font-size:18px;width:100%}
+.gfields input:focus{border-color:#6f88ff;outline:none;box-shadow:0 0 0 4px #6f88ff33}
+.gchoice{margin:16px 0 4px}
+.gopts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.gopts button{min-height:50px;padding:8px 20px;border-radius:999px;border:2px solid #c8d2f0;background:#f6f8ff;color:#14204a;font:700 17px "Source Sans 3",sans-serif;display:flex;align-items:center;gap:8px}
+.gopts button:hover{border-color:#6f88ff}
+.gopts button.on{background:linear-gradient(180deg,#ffd970,#ffb020);border-color:#e08e00;color:#3a2600;box-shadow:0 4px 12px #ffb02055}
+.gacts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+.gacts .ghostb{min-height:56px;padding:10px 22px;border-radius:16px;border:2px solid #c8d2f0;background:#fff;color:#14204a;font:700 17px Archivo;display:inline-flex;align-items:center;gap:10px}
+.gacts .ghostb:hover{border-color:#6f88ff}
+.gcont{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#eef3ff;border:2px solid #c8d2f0;border-radius:16px;padding:12px 16px;margin-bottom:16px}
+.gcont p{margin:0;flex:1;min-width:200px}
+.gerr{color:#c0392b;font-weight:700;min-height:1.4em;margin:10px 0 0}
+.gcard details{margin-top:14px;color:#3c4b80}.gcard textarea{width:100%;min-height:90px;border-radius:10px;border:2px solid #c8d2f0;padding:8px;font:13px ui-monospace,Consolas,monospace}
+@media(max-width:640px){.gfields{grid-template-columns:1fr}}
+.gcard.bew{position:relative;background:linear-gradient(#fffdf7,#fffdf7) padding-box;background-image:repeating-linear-gradient(180deg,#fffdf7 0 31px,#eef1fb 31px 32px)}
+.bewhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:3px double #c8d2f0;padding-bottom:12px;margin-bottom:16px}
+.bewhead small{color:#6b78a8;font-weight:700;letter-spacing:.04em}
+.bewhead h2{margin:2px 0 0}
+.bewintro{margin:0 0 14px;color:#3c4b80;font-weight:600}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px 14px;margin-top:6px}
+.sk{display:flex;gap:10px;align-items:center;min-height:42px;padding:4px 10px;border-radius:10px;cursor:pointer;color:#14204a;font-weight:600}
+.sk:hover{background:#eef3ff}.sk input{width:22px;height:22px;accent-color:#2f6fc4;flex:none}
+.sign{display:flex;align-items:flex-end;gap:12px;margin-top:18px;color:#6b78a8;font-weight:700}
+.sign b{flex:1;max-width:360px;border-bottom:2px solid #9aa6cf;font:italic 400 28px "Segoe Script","Brush Script MT","Comic Sans MS",cursive;color:#2f3f8f;min-height:40px;padding-left:8px}
+.stamp{position:fixed;left:50%;top:50%;z-index:99;translate:-50% -50%;font-size:clamp(36px,7vw,72px)!important;background:#fffdf7ee!important;box-shadow:inset 0 0 0 4px #fffdf7,inset 0 0 0 7px #1d8a52,0 20px 60px #0008!important;transform:rotate(-12deg) scale(1);border:5px solid #1d8a52;color:#1d8a52;border-radius:12px;padding:6px 16px;font:800 clamp(20px,3vw,30px) Archivo;text-transform:uppercase;letter-spacing:.08em;border-width:7px!important;padding:10px 30px!important;animation:stampin .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stampin{from{transform:rotate(-12deg) scale(2.4);opacity:0}to{transform:rotate(-12deg) scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.stamp{animation:none}}
 /* Start */
 .map{margin-top:24px;border-radius:18px 18px 0 0;overflow:hidden;background:#232850;line-height:0}
 .map svg{display:block;width:100%;height:auto}
@@ -507,7 +547,7 @@ const CFG={team:'Klasse 7b',kanal:'IT',tab:'Freigaben',abgabe:'Abgaben',lehrer:'
 const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const blank=()=>({app:'pixelhafen',v:1,vorname:'',nachname:'',klasse:'',done:[],ok:{},chk:{},quiz:0,started:new Date().toISOString(),saved:null});
+const blank=()=>({app:'pixelhafen',v:1,vorname:'',nachname:'',klasse:'',done:[],ok:{},chk:{},quiz:0,anrede:'',bew:null,started:new Date().toISOString(),saved:null});
 let S=blank(),dirty=false;
 const clean=s=>String(s).trim().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/Ä/g,'Ae').replace(/Ö/g,'Oe').replace(/Ü/g,'Ue').replace(/ß/g,'ss').replace(/\s+/g,'-').replace(/[^A-Za-z0-9-]/g,'');
 const base=()=>(clean(S.nachname)||'Muster')+'_'+(clean(S.vorname)||'Max');
@@ -976,8 +1016,8 @@ function startView(){const nx=nextOpen();
  return `<section class="hero2"><div class="wrap">
  <div class="htop"><svg viewBox="0 0 24 24" fill="none" stroke="#9fd0ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M8.5 10.5l2 2 4.5-4.5"/></svg>IT · Grundlagen am Computer</div>
  <div class="htitle"><h1>Agentur <span>Pixelhafen</span></h1>${LIGHTHOUSE}</div>
- <div class="welcome"><div class="bigav"><img src="${IMG.portrait}" alt="Magnus Becker"></div><div class="wbub"><span class="nchip">Magnus Becker</span><p>Hallo${S.vorname?' '+esc(S.vorname):''}! Du bist unsere neue Praktikantin oder unser neuer Praktikant. Morgen früh präsentieren wir einem großen Kunden – aber unser Rechner ist ein Chaos. Räume Raum für Raum auf, dann treffen wir uns im Konferenzraum.</p></div></div>
- ${S.vorname?'':`<div class="namecard"><p style="margin:0 0 8px;font-weight:700">Wie heißt du? Dann steht dein Name auf deinem Spielstand und deiner Urkunde.</p><div class="row3"><label>Vorname<input id="hv" autocomplete="given-name"></label><label>Nachname<input id="hn" autocomplete="family-name"></label><label>Klasse<input id="hk" placeholder="7b"></label><button class="cta" id="heroname" type="button">Übernehmen</button></div><p class="err" id="herr" style="color:#ffb3a7"></p></div>`}
+ <div class="welcome"><div class="bigav"><img src="${IMG.portrait}" alt="Magnus Becker"></div><div class="wbub"><span class="nchip">Magnus Becker</span><p>Hallo ${esc(S.vorname||'')}! ${S.anrede==='w'?'Deine Bewerbung hat mich überzeugt – willkommen als unsere neue Praktikantin!':S.anrede==='m'?'Deine Bewerbung hat mich überzeugt – willkommen als unser neuer Praktikant!':'Deine Bewerbung hat mich überzeugt – willkommen im Praktikum!'} Morgen früh präsentieren wir einem großen Kunden – aber unser Rechner ist ein Chaos. Räume Raum für Raum auf, dann treffen wir uns im Konferenzraum.</p></div></div>
+ 
  <a class="playcta" href="${nx?'#s'+nx:'#finale'}"><svg viewBox="0 0 24 24"><path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></svg>${!nx?'Zum Konferenzraum':S.done.length||Object.keys(S.ok).length?'Weiterarbeiten':'Praktikum starten'}</a>
  ${roomsHTML()}</div></section>
  <section class="how"><div class="howhead"><h2><svg viewBox="0 0 24 24" fill="none" stroke="#9fd0ff" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2" fill="#2f6fc4"/><path d="M8 20h8M12 16v4"/></svg>So funktioniert dein <span>Praktikum</span></h2></div>
@@ -1022,7 +1062,7 @@ function finaleView(){const all=S.done.length===ST.length,pass=S.quiz>=NEED;
  ${say('mara',`Zum Schluss gibst du deinen Spielstand ab – so sieht ${CFG.lehrer}, was du geschafft hast. Und ganz nebenbei zeigst du, dass du richtig speichern kannst.`,'Letzter Auftrag von Magnus')}
  ${say('bit',`<ol><li>Klicke links auf <b>Speichern</b>.</li><li>Öffne den Explorer (<kbd>Win</kbd> + <kbd>E</kbd>) und dort „Downloads“.</li><li>Verschiebe die Datei <b>Pixelhafen_${base()}.json</b> mit <kbd>Strg</kbd> + <kbd>X</kbd> und <kbd>Strg</kbd> + <kbd>V</kbd> in deinen Team-Ordner: <b>${CFG.team} – ${CFG.kanal} → ${CFG.abgabe} → ${base()}</b>.</li><li>Warte auf das grüne Häkchen und prüfe in Teams, ob die Datei angekommen ist.</li></ol>`)}</div>
  <div class="say">${av('du')}<div class="bub"><span class="nm">Meine Checkliste</span>${['Spielstand gespeichert','Datei aus „Downloads“ in meinen Abgabe-Ordner verschoben','Grünes Häkchen erschienen','In Teams nachgesehen: Datei ist da'].map((t,i)=>{const on=!!(S.chk.f||[])[i];return `<label class="cl ${on?'on':''}"><input type="checkbox" data-c="f" data-i="${i}" ${on?'checked':''}><span>${t}</span></label>`}).join('')}</div></div></div></div></section>
- <section class="band printme" id="urkunde" ${all&&pass?'':'hidden'}><div class="wrap"><div class="urkunde"><p class="crumb" style="color:var(--amb-ink)">Agentur Pixelhafen</p><h2>Computer-Führerschein</h2><p>Hiermit bestätigen wir, dass</p><p class="nmx">${esc(S.vorname)} ${esc(S.nachname)}</p><p>${S.klasse?'aus der Klasse '+esc(S.klasse)+' ':''}alle sieben Räume aufgeräumt und die Abschlussprüfung mit <b>${S.quiz} von ${QUIZ.length}</b> Punkten bestanden hat:<br>Maus · Dateien &amp; Ordner · Ordner anlegen · Aufräumen · Speichern · Teams · Sicherheit</p><div style="display:flex;justify-content:center;gap:40px;margin-top:22px">${av('mara','lg')}${av('bit','lg')}</div><p style="margin:10px auto 0;color:var(--mute)">Magnus Becker &amp; Bit · ${new Date().toLocaleDateString('de-DE')}</p></div><div class="btnrow" style="justify-content:center"><button class="cta" id="printbtn">Urkunde drucken</button></div></div></section>`}
+ <section class="band printme" id="urkunde" ${all&&pass?'':'hidden'}><div class="wrap"><div class="urkunde"><p class="crumb" style="color:var(--amb-ink)">Agentur Pixelhafen</p><h2>Computer-Führerschein</h2><p>Hiermit bestätigen wir, dass</p><p class="nmx">${esc(S.vorname)} ${esc(S.nachname)}</p><p>${S.klasse?'aus der Klasse '+esc(S.klasse)+' ':''}alle sieben Räume aufgeräumt und die Abschlussprüfung mit <b>${S.quiz} von ${QUIZ.length}</b> Punkten bestanden hat:<br>Maus · Dateien &amp; Ordner · Ordner anlegen · Aufräumen · Speichern · Teams · Sicherheit</p>${S.bew?`<p style="margin-top:10px">In der Bewerbung hast du dir <b>${S.bew.skills.filter(Boolean).length} von 5</b> Fähigkeiten zugetraut – jetzt beherrschst du <b>alle 5</b>.</p>`:''}<div style="display:flex;justify-content:center;gap:40px;margin-top:22px">${av('mara','lg')}${av('bit','lg')}</div><p style="margin:10px auto 0;color:var(--mute)">Magnus Becker &amp; Bit · ${new Date().toLocaleDateString('de-DE')}</p></div><div class="btnrow" style="justify-content:center"><button class="cta" id="printbtn">Urkunde drucken</button></div></div></section>`}
 
 /* ===== Router ===== */
 function mountSim(card){const sid=+card.dataset.key.slice(1).split('-')[0],m=SIMS[sid].find(x=>x.k===card.dataset.m),key=card.dataset.key;m.mount(card.querySelector('.simbody'),()=>solve(key,card))}
@@ -1051,7 +1091,7 @@ $('#main').addEventListener('click',e=>{const t=e.target;
  if(t.closest('[data-act=save]'))saveFile();
  if(t.id==='qcheck')checkQuiz();
  if(t.id==='qreset'){$$('#quiz input').forEach(x=>x.checked=false);$$('.quiz .fb').forEach(x=>x.textContent='');$('#qres').innerHTML=''}
- if(t.id==='heroname'){const v=$('#hv').value.trim(),n=$('#hn').value.trim();if(!v||!n){$('#herr').textContent='Bitte Vor- und Nachnamen eintragen.';return}S.vorname=v;S.nachname=n;S.klasse=$('#hk').value.trim();persist();renderNav();curView=null;route();toast('Hallo '+esc(v)+'! Los geht es in Raum 1.')}});
+ });
 $('#main').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.task input.t')){checkEx(e.target.closest('.task'))}});
 $('#main').addEventListener('change',e=>{const c=e.target;if(c.matches('input[data-c]')){const k=c.dataset.c;S.chk[k]=S.chk[k]||[];S.chk[k][+c.dataset.i]=c.checked;c.closest('.cl').classList.toggle('on',c.checked);persist();renderNav();if(typeof curView==='number')finishStat(curView)}
  if(c.matches('select.g')){c.classList.remove('okc','badc')}});
@@ -1063,33 +1103,58 @@ function checkQuiz(){const f=$('#quiz');let n=0,miss=0;
 
 
 /* ===== Speichern & Einlesen ===== */
-function saveFile(){if(!S.vorname){takeName.then=saveFile;loginView();$('#lerr').textContent='Damit dein Spielstand deinen Namen trägt, trag ihn bitte zuerst ein.';return}S.saved=new Date().toISOString();const data=JSON.stringify(S);const name=`Pixelhafen_${base()}.json`;
+function saveFile(){if(!S.vorname){takeName.then=saveFile;loginView();$('#gerr').textContent='Damit dein Spielstand deinen Namen trägt, trag ihn bitte zuerst ein.';return}S.saved=new Date().toISOString();const data=JSON.stringify(S);const name=`Pixelhafen_${base()}.json`;
  try{const b=new Blob([data],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);
   ls.set('px-state',S);dirty=false;updSave();toast(`Gespeichert als <b>${name}</b>.<br>Die Datei liegt jetzt meist im Ordner <b>Downloads</b>. Verschiebe sie in deinen IT-Ordner!<br><button id="showcode">Klappt nicht? Spielstand als Text anzeigen</button>`,9000)}
  catch(err){showCode()}}
 function showCode(){$('#mbox').dataset.closable=1;openModal(`<h2>Spielstand als Text</h2><p>Kopiere diesen Text (<kbd>Strg</kbd> + <kbd>A</kbd>, dann <kbd>Strg</kbd> + <kbd>C</kbd>) und füge ihn in Word oder den Editor ein. Speichere die Datei in deinem IT-Ordner. Zum Weitermachen fügst du ihn bei „Einlesen“ wieder ein.</p><textarea readonly>${esc(JSON.stringify(S))}</textarea><div class="btnrow"><button class="cta" id="mclose">Fertig</button></div>`);const ta=$('#mbox textarea');ta.focus();ta.select();dirty=false;updSave()}
 function loadData(txt){let d;try{d=JSON.parse(txt)}catch(e){return 'Das ist kein gültiger Spielstand. Hast du die richtige Datei gewählt (endet auf .json)?'}
  if(!d||d.app!=='pixelhafen')return 'Diese Datei gehört nicht zur Agentur Pixelhafen.';
- S=Object.assign(blank(),d);if(!Array.isArray(S.done))S.done=[];ls.set('px-state',S);dirty=false;closeModal();curView=null;$('#main').innerHTML='';
+ S=Object.assign(blank(),d);if(!Array.isArray(S.done))S.done=[];ls.set('px-state',S);dirty=false;closeModal();closeGate();curView=null;$('#main').innerHTML='';
  const nx=nextOpen();toast(`Willkommen zurück, <b>${esc(S.vorname)}</b>! ${nx?`Weiter geht es in Raum ${nx}: ${ST[nx-1].place}.`:'Alle Räume sind geschafft – ab in den Konferenzraum!'}`);
  if(location.hash===(nx?'#s'+nx:'#finale'))route();else location.hash=nx?'s'+nx:'finale';renderNav();return ''}
-$('#filein').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const err=loadData(r.result);if(err){const el=!$('#modal').hidden&&$('#lerr');if(el)el.textContent=err;else toast(err)}};r.readAsText(f);e.target.value=''};
+$('#filein').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const err=loadData(r.result);if(err){const g=$('#gate');const el=g&&!g.hidden?$('#gerr'):!$('#modal').hidden&&$('#lerr');if(el)el.textContent=err;else toast(err)}};r.readAsText(f);e.target.value=''};
 function loadView(){$('#mbox').dataset.closable=1;openModal(`<h2>Spielstand einlesen</h2>${say('bit','Wähle deine Datei <b>Pixelhafen_Nachname_Vorname.json</b> aus deinem IT-Ordner. Achtung: Dein aktueller Fortschritt wird dabei ersetzt.')}<div class="btnrow"><button class="cta" id="pickfile">Datei auswählen</button><button class="cta ghost" style="color:var(--ink)" id="mclose">Abbrechen</button></div><details><summary style="cursor:pointer;font-weight:600">Spielstand als Text einfügen</summary><textarea id="codein" placeholder='{"app":"pixelhafen", …}'></textarea><button class="b on" id="codego" style="margin-top:8px">Einlesen</button></details><p class="err" id="lerr"></p>`)}
-function loginView(){$('#mbox').dataset.closable=1;
- openModal(`<h2>Wer arbeitet hier?</h2>${say('mara','Trag deinen Namen ein oder lade deinen gespeicherten Spielstand. Mit „Neu beginnen“ startest du ohne bisherigen Fortschritt.')}
- <div class="row2"><label>Vorname<input id="lv" value="${esc(S.vorname)}" autocomplete="given-name"></label><label>Nachname<input id="ln" value="${esc(S.nachname)}" autocomplete="family-name"></label></div><label>Klasse<input id="lk" value="${esc(S.klasse)}" placeholder="z. B. 7b"></label>
- <div class="btnrow" style="margin-top:4px"><button class="cta" type="button" id="lkeep">Name übernehmen</button><button class="cta alt" type="button" id="lnew">Neu beginnen</button></div>
- <div class="orline">oder</div><div class="btnrow" style="margin:0"><button class="cta ghost" style="color:var(--ink)" type="button" id="pickfile">Spielstand laden</button><button class="cta ghost" style="color:var(--ink)" type="button" id="mclose">Schließen</button></div>
- <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">Spielstand als Text einfügen</summary><textarea id="codein" placeholder='{"app":"pixelhafen", …}'></textarea><button class="b on" id="codego" type="button" style="margin-top:8px">Einlesen</button></details><p class="err" id="lerr"></p>`)}
-function takeName(fresh){const v=$('#lv').value.trim(),n=$('#ln').value.trim();if(!v||!n){$('#lerr').textContent='Bitte Vor- und Nachnamen eintragen.';return}
- if(fresh)S=blank();S.vorname=v;S.nachname=n;S.klasse=$('#lk').value.trim();persist();closeModal();curView=null;$('#main').innerHTML='';
- if(fresh&&location.hash&&location.hash!=='#start')location.hash='start';else route();renderNav();if(takeName.then){const f=takeName.then;takeName.then=null;f()}}
+let gateAnrede='';const BEWSK=["Ich kann die Maus sicher bedienen", "Ich kann Ordner anlegen und benennen", "Ich weiß, wo ich Dateien sinnvoll speichere", "Ich finde mich in Teams zurecht", "Ich verwende sichere Passwörter"];
+function loginView(){const old=ls.get('px-state'),has=old&&old.app==='pixelhafen'&&old.vorname;closeModal();
+ let g=$('#gate');if(!g){g=document.createElement('div');g.id='gate';g.className='gate';document.body.appendChild(g)}
+ gateAnrede=S.anrede||'';
+ g.innerHTML=`<div class="gbox"><div class="gtitle"><div><small>IT · Grundlagen am Computer</small><h1>Agentur <span>Pixelhafen</span></h1></div>${LIGHTHOUSE}</div>
+ <div class="welcome"><div class="bigav"><img src="${IMG.portrait}" alt="Magnus Becker"></div><div class="wbub"><span class="nchip">Magnus Becker</span><p>Willkommen bei der Agentur Pixelhafen! Ich bin Magnus und leite die Agentur. Bevor wir loslegen: Verrätst du mir, wer du bist?</p></div></div>
+ <div class="gcard bew"><div class="bewhead"><div><small>Agentur Pixelhafen · Hafenstraße 7</small><h2>Bewerbung um einen Praktikumsplatz</h2></div><div class="stamp" id="stamp" hidden>Angenommen</div></div>${has?`<div class="gcont">${av('du')}<p>Du warst schon einmal hier als <b>${esc(old.vorname)} ${esc(old.nachname)}</b>.</p><button class="playcta" style="min-height:52px;font-size:19px;padding:8px 22px" type="button" id="gcont"><svg viewBox="0 0 24 24"><path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></svg>Weiterarbeiten</button></div><h2>Oder neu anmelden</h2>`:'<p class="bewintro">Füll die Bewerbung aus und schick sie ab. Magnus liest sie sofort.</p>'}
+ <div class="gfields"><label>Vorname<input id="gv" autocomplete="given-name"></label><label>Nachname<input id="gn" autocomplete="family-name"></label><label>Klasse<input id="gk" placeholder="z. B. 7b"></label></div>
+ <div class="gchoice"><span>Wie soll Magnus dich ansprechen?</span><div class="gopts" role="radiogroup">${[['w','Als Praktikantin'],['m','Als Praktikant'],['n','Einfach mit Namen']].map(([k,l])=>`<button type="button" role="radio" data-an="${k}" aria-checked="${gateAnrede===k}" class="${gateAnrede===k?'on':''}">${l}</button>`).join('')}</div></div>
+ <div class="gchoice"><span>Was kannst du am Computer schon? <small style="font-weight:600;color:#6b78a8">(ehrlich ankreuzen – am Ende vergleichen wir)</small></span><div class="skills">${BEWSK.map((t,i)=>`<label class="sk"><input type="checkbox" data-sk="${i}"><span>${t}</span></label>`).join('')}</div></div>
+ <div class="gchoice"><span>Warum möchtest du bei uns arbeiten?</span><div class="gopts" data-grp="why">${['Ich will Ordnung in meine Dateien bringen','Ich will Teams besser nutzen','Ich will meine Daten schützen','Ich will einfach fit am Computer sein'].map((l,i)=>`<button type="button" data-why="${i}">${l}</button>`).join('')}</div></div>
+ <div class="sign"><span>Unterschrift</span><b id="gsig">&nbsp;</b></div>
+ <div class="gacts"><button class="playcta" type="button" id="gstart"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>Bewerbung abschicken</button><button class="ghostb" type="button" id="gload"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6M9 13l3-3 3 3"/></svg>Spielstand laden</button></div>
+ <p class="gerr" id="gerr"></p>
+ <details><summary style="cursor:pointer;font-weight:600">Laden klappt nicht? Spielstand als Text einfügen</summary><textarea id="gcode" placeholder='{"app":"pixelhafen", …}'></textarea><button class="b on" id="gcodego" type="button" style="margin-top:8px">Einlesen</button></details></div></div>`;
+ g.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>{const f=$('#gv');f&&f.focus()},50)}
+function closeGate(){const g=$('#gate');if(g)g.hidden=true;document.body.style.overflow=''}
+document.addEventListener('click',async e=>{if(!e.target.closest('#gate'))return;const t=e.target;let b;
+ if(b=t.closest('[data-an]')){gateAnrede=b.dataset.an;$$('#gate [data-an]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});return}
+ if(t.closest('#gcont')){S=Object.assign(blank(),ls.get('px-state'));dirty=false;closeGate();curView=null;$('#main').innerHTML='';const nx=nextOpen();renderNav();toast(`Willkommen zurück, <b>${esc(S.vorname)}</b>!`);if(location.hash==='#start'||!location.hash)route();else location.hash='start';return}
+ if(t.closest('#gload')){$('#filein').click();return}
+ if(t.closest('#gcodego')){const err=loadData($('#gcode').value.trim());if(err)$('#gerr').textContent=err;return}
+ if(t.closest('#gstart')){const v=$('#gv').value.trim(),n=$('#gn').value.trim();if(!v||!n){$('#gerr').textContent='Bitte trag deinen Vor- und Nachnamen ein.';(v?$('#gn'):$('#gv')).focus();return}
+  if(!gateAnrede){$('#gerr').textContent='Bitte wähle noch, wie Magnus dich ansprechen soll.';return}
+  const same=S.vorname.toLowerCase()===v.toLowerCase()&&S.nachname.toLowerCase()===n.toLowerCase();if(!same)S=blank();
+  S.vorname=v;S.nachname=n;S.klasse=$('#gk').value.trim();S.anrede=gateAnrede;S.bew={skills:$$('#gate [data-sk]').map(x=>x.checked),why:gateWhy,at:new Date().toISOString()};persist();
+  const st=$('#stamp');st.hidden=false;$('#gstart').disabled=true;$('#gerr').style.color='#1d8a52';$('#gerr').textContent=S.anrede==='w'?'Herzlichen Glückwunsch – du bist unsere neue Praktikantin!':S.anrede==='m'?'Herzlichen Glückwunsch – du bist unser neuer Praktikant!':'Herzlichen Glückwunsch – dein Praktikum beginnt jetzt!';
+  await new Promise(r=>setTimeout(r,1500));closeGate();curView=null;$('#main').innerHTML='';renderNav();
+  if(location.hash==='#start'||!location.hash)route();else location.hash='start';
+  if(takeName.then){const f=takeName.then;takeName.then=null;f()}}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('#gate .gfields'))$('#gstart').click()});
+document.addEventListener('input',e=>{if(e.target.matches('#gv,#gn')){const sg=$('#gsig');if(sg)sg.innerHTML=esc(($('#gv').value+' '+$('#gn').value).trim())||'&nbsp;'}});
+let gateWhy=-1;
+document.addEventListener('click',e=>{const b=e.target.closest('#gate [data-why]');if(!b)return;gateWhy=+b.dataset.why;$$('#gate [data-why]').forEach(x=>x.classList.toggle('on',x===b))});
+function takeName(){}
 $('#mbox').addEventListener('click',e=>{const id=e.target.id;
  if(id==='pickfile')$('#filein').click();
  if(id==='mclose')closeModal();
  if(id==='codego'){const err=loadData($('#codein').value.trim());if(err)$('#lerr').textContent=err}
- if(id==='lkeep')takeName(false);
- if(id==='lnew'){if(Object.keys(S.ok).length&&!window.confirm('Dein bisheriger Fortschritt auf diesem Gerät wird gelöscht. Wirklich neu beginnen?'))return;takeName(true)}});
+});
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&$('#mbox').dataset.closable)closeModal()});
 $('#savebtn').onclick=saveFile;$('#hsave').onclick=saveFile;$('#hload').onclick=()=>loadView();$('#loadbtn').onclick=loadView;
 $('#switchbtn').onclick=()=>loginView();
@@ -1098,7 +1163,7 @@ addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='
 
 /* ===== Start ===== */
 {const old=ls.get('px-state');if(old&&old.app==='pixelhafen')S=Object.assign(blank(),old)}
-renderNav();route();
+renderNav();route();loginView();
 }
 </script>
 </body>
