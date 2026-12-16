@@ -396,7 +396,7 @@ body.min .qsec{display:none}
 .item .ic{line-height:0;margin-bottom:4px;position:relative}
 .item input{width:100px;font-size:13.5px;padding:1px 3px;border:1px solid var(--selb);border-radius:3px;background:var(--bg);color:var(--ink);text-align:center}
 .wtip{position:absolute;z-index:6;left:50%;top:44%;transform:translateX(-50%);max-width:340px;background:#fffbe6;color:#3a3000;border:1px solid #d9c56a;border-radius:8px;padding:8px 12px;font-size:14px;box-shadow:0 6px 18px #0003}
-.cmenu{position:absolute;z-index:30;min-width:220px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px #0004;padding:4px;display:flex;flex-direction:column}
+.cmenu{position:fixed;z-index:120;min-width:220px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px #0004;padding:4px;display:flex;flex-direction:column}
 .cmenu button{display:flex;align-items:center;gap:8px;text-align:left;border:0;background:none;color:var(--ink);padding:7px 10px;border-radius:6px;font-size:14.5px;min-height:34px}
 .cmenu button:hover,.cmenu button.act{background:var(--soft)}
 .cmenu button .ar{margin-left:auto;color:var(--mute)}
@@ -778,18 +778,21 @@ let menus=[];
 function closeMenus(){menus.forEach(m=>m.remove());menus=[]}
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.cmenu'))closeMenus()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenus();if(!$('#modal').hidden&&$('#mbox').dataset.closable)closeModal()}});
-function menu(host,x,y,items,lv=0,alt=null){
+function menu(host,x,y,items,lv=0,par=null){
  if(lv===0)closeMenus();else{menus.filter(m=>+m.dataset.lv>=lv).forEach(m=>m.remove());menus=menus.filter(m=>+m.dataset.lv<lv)}
  const m=document.createElement('div');m.className='cmenu';m.dataset.lv=lv;m.setAttribute('role','menu');
  m.innerHTML=items.map((it,i)=>it==='-'?'<hr>':`<button role="menuitem" data-i="${i}">${it.chk!==undefined?`<span class="cb">${it.chk?'✓':''}</span>`:''}<span>${it.l}</span>${it.sub?'<span class="ar">›</span>':''}${it.kb?`<kbd>${it.kb}</kbd>`:''}</button>`).join('');
- host.appendChild(m);menus.push(m);
- const W=host.clientWidth,H=Math.max(host.clientHeight,host.scrollHeight);let L=x,T=y;
- if(L+m.offsetWidth>W-4){if(lv&&alt){L=Math.max(4,Math.min(alt[0],W-m.offsetWidth-4));T=alt[1]}else L=Math.max(4,W-m.offsetWidth-4)}if(T+m.offsetHeight>H-4)T=Math.max(4,H-m.offsetHeight-4);
+ document.body.appendChild(m);menus.push(m);if(lv===0)menuY=scrollY;
+ const hr=host.getBoundingClientRect(),VW=document.documentElement.clientWidth,VH=innerHeight,w=m.offsetWidth,h=m.offsetHeight;
+ let L=hr.left+x,T=hr.top+y;
+ if(L+w>VW-6)L=par?Math.max(6,par.left-w+4):Math.max(6,VW-w-6);
+ if(T+h>VH-6)T=Math.max(6,VH-h-6);
  m.style.left=L+'px';m.style.top=T+'px';
- const openSub=b=>{const it=items[b.dataset.i];if(!it||!it.sub)return;$$('button',m).forEach(x=>x.classList.toggle('act',x===b));const hr=host.getBoundingClientRect(),r=b.getBoundingClientRect();menu(host,r.right-hr.left-6,r.top-hr.top-4,it.sub,lv+1,[r.left-hr.left+18,r.bottom-hr.top+2])};
+ const openSub=b=>{const it=items[b.dataset.i];if(!it||!it.sub)return;$$('button',m).forEach(x=>x.classList.toggle('act',x===b));const H2=host.getBoundingClientRect(),r=b.getBoundingClientRect(),mr=m.getBoundingClientRect();menu(host,mr.right-H2.left-4,r.top-H2.top-4,it.sub,lv+1,mr)};
  m.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const it=items[b.dataset.i];if(it.sub)openSub(b);else{closeMenus();it.f&&it.f()}});
- m.addEventListener('pointerover',e=>{const b=e.target.closest('button');if(!b)return;const it=items[b.dataset.i];if(it&&it.sub)openSub(b);else if(lv===0&&menus.length>1){menus.filter(x=>+x.dataset.lv>0).forEach(x=>x.remove());menus=menus.filter(x=>+x.dataset.lv===0);$$('button',m).forEach(x=>x.classList.remove('act'))}});
+ m.addEventListener('pointerover',e=>{const b=e.target.closest('button');if(!b)return;const it=items[b.dataset.i];if(it&&it.sub)openSub(b);else if(menus.some(x=>+x.dataset.lv>lv)){menus.filter(x=>+x.dataset.lv>lv).forEach(x=>x.remove());menus=menus.filter(x=>+x.dataset.lv<=lv);$$('button',m).forEach(x=>x.classList.remove('act'))}});
  return m}
+let menuY=0;addEventListener('scroll',()=>{if(menus.length&&Math.abs(scrollY-menuY)>60)closeMenus()},{passive:true});addEventListener('resize',()=>closeMenus());
 function relXY(host,e){const r=host.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
 function dragify(root,onDrop){
  root.addEventListener('pointerdown',e=>{const it=e.target.closest('.dg');if(!it||!root.contains(it)||e.button>0)return;e.preventDefault();
@@ -1118,7 +1121,7 @@ function stationView(s){const nx=ST[s.id]||null,p=prog(s.id);
  <section class="band" id="s${s.id}-wissen"><div class="wrap"><span class="secn">Teil 1</span><h2>Wissen</h2><div class="know">${s.wissen}</div></div></section>
  <section class="band tint" id="s${s.id}-training"><div class="wrap"><span class="secn">Teil 2</span><div class="secthead"><h2>Training</h2><span class="tag">Maus und Tastatur</span></div>${say('bit','Hier ist alles nachgebaut wie am echten Computer. Probier dich aus – kaputtmachen kannst du nichts. Mit „Neu starten“ beginnst du eine Aufgabe von vorn.')}<div class="sims">${SIMS[s.id].map(m=>{const k='m'+s.id+'-'+m.k;return `<div class="sim ${S.ok[k]?'solved':''}" data-key="${k}" data-m="${m.k}"><div class="simh"><h3>${m.t}</h3><span class="state">${S.ok[k]?'geschafft':'offen'}</span><button class="b small rst">Neu starten</button></div>${say('bit',m.i)}<div class="simbody"></div></div>`}).join('')}</div></div></section>
  <section class="band" id="s${s.id}-uebungen"><div class="wrap"><span class="secn">Teil 3</span><h2>Übungen</h2>${say('bit','Ich prüfe deine Antworten sofort. Erst wenn du wirklich nicht weiterkommst: Lösung anzeigen.')}<div class="tasks">${EX[s.id].map((e,i)=>exHTML(e,i,s.id)).join('')}</div></div></section>
- <section class="band tint" id="s${s.id}-praxis"><div class="wrap"><span class="secn">Teil 4</span><div class="secthead"><h2>Praxis am PC</h2><span class="tag">am echten Rechner</span></div><div class="prax"><div>${say('mara','Jetzt das Ganze in echt – an deinem Schulrechner und in Teams. Hake jeden Schritt ab, sobald du ihn wirklich erledigt hast.','Auftrag von Magnus')}${s.id>=5?say('bit',`Dein Team heißt <b>${CFG.team}</b>, der Kanal <b>${CFG.kanal}</b>. Sieht es bei dir anders aus? Frag ${CFG.lehrer}.`):''}</div>
+ <section class="band tint" id="s${s.id}-praxis"><div class="wrap"><span class="secn">Teil 4</span><div class="secthead"><h2>Praxis am PC</h2><span class="tag">am echten Rechner</span></div><div class="prax"><div>${say('mara','Jetzt das Ganze in echt – an deinem Schulrechner und in Teams. Hake jeden Schritt ab, sobald du ihn wirklich erledigt hast.','Auftrag von Magnus')}${s.id>=5?say('bit',`Dein Team heißt <b>${CFG.team}</b>, der Kanal <b>${CFG.kanal}</b>. Sieht es bei dir anders aus? Frag deine Lehrkraft.`):''}</div>
  <div class="say">${av('du')}<div class="bub"><span class="nm">Meine Checkliste</span>${PR[s.id].map((t,i)=>{const on=!!(S.chk[s.id]||[])[i];return `<label class="cl ${on?'on':''}"><input type="checkbox" data-c="${s.id}" data-i="${i}" ${on?'checked':''}><span>${t}</span></label>`}).join('')}</div></div></div></div></section>
  <section class="band finish"><div class="wrap"><div><h2 style="margin:0">${isDone(s.id)?'Raum abgeschlossen ✓':'Raum abschließen'}</h2><div class="fstat" id="fstat"></div></div><div class="btnrow" style="margin:0"><button class="cta" id="donebtn">${isDone(s.id)?'Abgeschlossen':'Raum abschließen'}</button><a class="cta ghost" href="${nx?'#s'+nx.id:'#finale'}">${nx?'Weiter: '+nx.place:'Zum Konferenzraum'}</a></div></div></section>`}
 function finishStat(sid){const p=prog(sid),f=$('#fstat'),b=$('#donebtn');if(!f)return;const sn=$('#subnav');if(sn)sn.innerHTML=[['story','Auftrag',''],['wissen','Wissen',''],['training','Training',p.sm+'/'+p.smN,p.sm===p.smN],['uebungen','Übungen',p.ex+'/'+p.exN,p.ex===p.exN],['praxis','Praxis am PC',p.pr+'/'+p.prN,p.pr===p.prN]].map(([k,l,c,full])=>`<a href="#s${sid}-${k}" class="${full?'full':''}">${l}${c?`<b>${c}</b>`:''}</a>`).join('')+`<span class="sp"></span><button class="sbtn" data-act="save">💾 Speichern</button>`;
