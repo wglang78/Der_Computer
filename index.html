@@ -18,6 +18,7 @@
 --sel:light-dark(#cfe3ff,#22406e);--selb:light-dark(#5b9cf0,#6aa8f0);--win:light-dark(#f3f4f8,#1d2140)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+input,textarea{-webkit-user-select:text;user-select:text}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
@@ -833,8 +834,8 @@ const SIMS={
  el.innerHTML=`<div class="win" tabindex="0"><div class="wbar">Agentur › Entwürfe</div><div class="wcont"><div class="item" data-f>${fileIco('a.docx',44)}<span class="lab">Entwurf1.docx</span></div><div class="item">${fileIco('a.pdf',44)}<span>Logo_alt.pdf</span></div></div><div class="wstat">2 Elemente</div></div><p class="msg"></p>`;
  const W=el.querySelector('.win'),C=el.querySelector('.wcont'),F=el.querySelector('[data-f]'),msg=el.querySelector('.msg');let name='Entwurf1.docx',done=false;
  const ren=()=>{const lab=F.querySelector('.lab');const inp=document.createElement('input');inp.value=name;lab.replaceWith(inp);inp.focus();inp.setSelectionRange(0,name.lastIndexOf('.'));
-  let fd=false;const fin=save=>{if(fd||!inp.isConnected)return;fd=true;const v=inp.value.trim();const s=document.createElement('span');s.className='lab';if(save&&v)name=v;s.textContent=name;inp.replaceWith(s);
-   if(name==='Plakat_Entwurf.docx'){msg.innerHTML='Perfekt umbenannt! Ist dir aufgefallen? Windows markiert beim Umbenennen nur den Namen – die Endung .docx bleibt stehen.';if(!done){done=true;ok()}}
+  let fd=false;const fin=save=>{if(fd||!inp.isConnected)return;fd=true;const v=inp.value.trim();const s=document.createElement('span');s.className='lab';let fixed=false;if(save&&v){name=v;if(/\.docx\.docx$/i.test(name)){name=name.replace(/(\.docx)+$/i,'.docx');fixed=true}if(name.toLowerCase()==='plakat_entwurf.docx')name='Plakat_Entwurf.docx'}s.textContent=name;inp.replaceWith(s);
+   if(name==='Plakat_Entwurf.docx'){msg.innerHTML=fixed?'Geschafft! Kleiner Tipp: Du hast <b>.docx</b> mitgetippt – dann stünde es zweimal da. Windows markiert beim Umbenennen nur den Namen, die Endung bleibt automatisch stehen.':'Perfekt umbenannt! Ist dir aufgefallen? Windows markiert beim Umbenennen nur den Namen – die Endung .docx bleibt stehen.';if(!done){done=true;ok()}}
    else if(!/\.docx$/i.test(name))msg.innerHTML='Hoppla, die Endung <b>.docx</b> fehlt jetzt. Windows würde warnen: „Die Datei ist danach eventuell nicht mehr verwendbar.“ Benenne noch einmal um.';
    else msg.innerHTML=`Die Datei heißt jetzt „${esc(name)}“. Gewünscht ist <b>Plakat_Entwurf.docx</b> – versuch es noch einmal.`};
   inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')fin(true);if(e.key==='Escape')fin(false)};inp.oninput=()=>{if(BAD.test(inp.value)){inp.value=inp.value.replace(/[\\/:*?"<>|]/g,'');msg.textContent=BADMSG}};inp.onblur=()=>fin(true)};
