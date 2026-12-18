@@ -365,8 +365,11 @@ body.min .qsec{display:none}
 .tgt{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:0;background:radial-gradient(circle,#fff 0 18%,var(--amb) 19% 45%,#fff 46% 58%,var(--vio-d) 59%);box-shadow:0 4px 12px #0003;padding:0;cursor:pointer;transition:width .15s,height .15s}
 .goals{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:4px;font-size:15.5px}
 .goals li{display:flex;gap:8px;align-items:center}
-.goals li::before{content:"";width:18px;height:18px;border-radius:5px;border:2px solid var(--line);flex:none}
-.goals li.ok{color:var(--ok)}.goals li.ok::before{background:var(--ok);border-color:var(--ok);box-shadow:inset 0 0 0 3px var(--card)}
+.goals{background:var(--soft);border-radius:12px;padding:10px 14px!important}
+.goals::before{content:"Bit hakt automatisch ab, sobald du es geschafft hast:";display:block;font-size:13.5px;color:var(--mute);font-weight:700;margin-bottom:4px}
+.goals li{cursor:help}
+.goals li::before{content:"";width:20px;height:20px;border-radius:50%;border:2px dashed var(--mute);flex:none;display:grid;place-items:center;font:800 12px Archivo;color:#fff}
+.goals li.ok{color:var(--ok)}.goals li.ok::before{content:"✓";background:var(--ok);border:2px solid var(--ok)}
 /* Explorer-Nachbau */
 .win{border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;box-shadow:0 8px 24px #0000001a}
 .win:focus{outline:none}.win:focus-visible{outline:3px solid var(--amb)}
@@ -895,7 +898,7 @@ const SIMS={
  const cur=()=>stack[stack.length-1];
  const showTip=t=>{tip.textContent=t;tip.hidden=false;clearTimeout(showTip.t);showTip.t=setTimeout(()=>tip.hidden=true,3500)};
  const find=(f,n)=>f.k.find(x=>x.n.toLowerCase()===n.toLowerCase()&&!x.file);
- const goals=()=>{const it=find(root,'IT');const g=[['Ordner „Deutsch“ in Schule',!!find(root,'Deutsch')],['Ordner „Mathe“ in Schule',!!find(root,'Mathe')],['Ordner „IT“ in Schule',!!it],['Ordner „Projekte“ im Ordner IT',!!(it&&find(it,'Projekte'))]];const all=x=>x.k.every(y=>!/^Neuer Ordner/.test(y.n)&&(y.file||all(y)));g.push(['Kein „Neuer Ordner“ übrig',all(root)]);
+ const goals=()=>{const it=find(root,'IT');const g=[['Ordner „Deutsch“ in Schule',!!find(root,'Deutsch')],['Ordner „Mathe“ in Schule',!!find(root,'Mathe')],['Ordner „IT“ in Schule',!!it],['Ordner „Projekte“ im Ordner IT',!!(it&&find(it,'Projekte'))]];const all=x=>x.k.every(y=>!/^Neuer Ordner/.test(y.n)&&(y.file||all(y)));g.push(['Alle Ordner richtig benannt – kein „Neuer Ordner“ übrig',root.k.length>0&&all(root)]);
   el.querySelector('.goals').innerHTML=g.map(([t,o])=>`<li class="${o?'ok':''}">${t}</li>`).join('');if(!done&&g.every(x=>x[1])){done=true;msg.innerHTML='Saubere Ordnerstruktur! Genau so legst du gleich deine echten Schulordner an.';ok()}};
  const draw=()=>{const f=cur();el.querySelector('.waddr').innerHTML=`${CFG.onedrive} <span class="gt">›</span> `+stack.map((s,i)=>`<button data-l="${i}">${esc(s.n)}</button>`).join(' <span class="gt">›</span> ');
   const list=[...f.k].sort((a,b)=>(!!a.file-!!b.file)||a.n.localeCompare(b.n,'de',{numeric:true}));
@@ -1212,6 +1215,7 @@ $('#main').addEventListener('click',e=>{const t=e.target;
  const rs=t.closest('.rst');if(rs){closeMenus();mountSim(rs.closest('.sim'));return}
  if(t.id==='donebtn'&&typeof curView==='number'){const p=prog(curView);if(p.have<p.need||isDone(curView))return;S.done.push(curView);persist();award(50,'Raum abgeschlossen');finishStat(curView);renderNav();t.closest('.finish').querySelector('h2').textContent='Raum abgeschlossen ✓';toast(`<b>Raum ${curView} geschafft!</b> Denk daran, links auf <b>Speichern</b> zu klicken.`)}
  if(t.id==='printbtn')window.print();
+ if(t.closest('.goals li')){const sim=t.closest('.sim');toast(`Diese Liste musst du nicht anklicken. Erledige die Aufgabe ${sim&&sim.dataset.m==='teams'?'im nachgebauten Teams':sim&&sim.dataset.m==='schema'?'im Passwort-Baukasten':'im nachgebauten Explorer'} – Bit hakt dann automatisch ab.`,5000)}
  if(t.closest('[data-act=save]'))saveFile();
  if(t.id==='dqgo')dqStart(false);if(t.id==='dqp')dqStart(true);const da=t.closest('[data-dqa]');if(da)dqAnswer(+da.dataset.dqa);if(t.id==='dqnext'){dq.i++;dqDraw();$('#dq').scrollIntoView({block:'nearest'})}
  const cb=t.closest('[data-cap]');if(cb&&!cb.disabled){S.cap=+cb.dataset.cap;persist();renderNav();const y=scrollY;$('#main').innerHTML=erfolgeView();scrollTo(0,y)}
